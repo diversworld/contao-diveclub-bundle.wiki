@@ -23,7 +23,19 @@ Um ein Template anzupassen, erstellen Sie eine neue Datei im Contao-Verzeichnis 
 Zeigt eine Übersicht aller veröffentlichten Kurs-Events an.
 
 **Template:** `mod_dc_course_events_list.html.twig`
-
+```twig
+{% block content %}
+    {% set container_attributes = attrs().addClass('dc-events-list').mergeWith(container_attributes|default) %}
+    <div{{ container_attributes }}>
+        {% if not hasEvents %}
+            {{ block('no_events') }}
+        {% else %}
+            {{ block('events_warning') }}
+            {{ block('events_list') }}
+        {% endif %}
+    </div>
+{% endblock %}
+```
 **Verfügbare Variablen:**
 - `events`: Array der anzuzeigenden Events. Jedes Element enthält:
     - `id`: Interne ID.
@@ -55,6 +67,23 @@ Zeigt die Details eines einzelnen Kurs-Events inklusive Zeitplan und Anmeldeform
 
 **Template:** `mod_dc_course_event_reader.html.twig`
 
+```twig
+{% block content %}
+    {% set container_attributes = attrs().addClass('dc-event-reader').mergeWith(container_attributes|default) %}
+    <div{{ container_attributes }}>
+        {% if notFound|default(false) %}
+            {{ block('not_found') }}
+        {% else %}
+            {{ block('event_title') }}
+            {{ block('event_details') }}
+            {{ block('event_description') }}
+            {{ block('student_progress') }}
+            {{ block('event_schedule') }}
+            {{ block('event_signup') }}
+        {% endif %}
+    </div>
+{% endblock %}
+```
 **Verfügbare Variablen:**
 - `event`: Objekt/Array mit den Details des Events:
     - `title`, `description`, `dateStart`, `dateEnd`, `price`, `instructor`.
@@ -83,7 +112,21 @@ Zeigt die Details eines einzelnen Kurs-Events inklusive Zeitplan und Anmeldeform
 Stellt die Termine eines Events in einer Kalenderansicht dar.
 
 **Template:** `mod_dc_course_event_calendar.html.twig`
-
+```twig
+{% block content %}
+    {% set container_attributes = attrs().addClass('dc-course-calendar').mergeWith(container_attributes|default) %}
+    <div{{ container_attributes }}>
+        {% if be_message is defined %}
+            {{ block('be_info') }}
+        {% elseif not hasEvents %}
+            {{ block('no_events') }}
+        {% else %}
+            {{ block('calendar_table') }}
+            {{ block('calendar_script') }}
+        {% endif %}
+    </div>
+{% endblock %}
+```
 **Verfügbare Variablen:**
 - `weeks`: Array der Wochen, die wiederum Arrays der Tage enthalten:
     - `label`: Tag des Monats.
@@ -107,7 +150,17 @@ Stellt die Termine eines Events in einer Kalenderansicht dar.
 Ermöglicht Mitgliedern und Gästen die Anmeldung von Tauchflaschen für eine TÜV-Prüfung.
 
 **Template:** `mod_dc_tank_check.html.twig`
-
+```twig
+{% block content %}
+    {% if success %}
+        {{ block('success_view') }}
+    {% elseif isBooking %}
+        {{ block('booking_view') }}
+    {% else %}
+        {{ block('proposal_list') }}
+    {% endif %}
+{% endblock %}
+```
 **Verfügbare Variablen:**
 - `proposals`: Liste verfügbarer TÜV-Termine (für die Listenansicht).
 - `isBooking`: Boolean, ob gerade eine Buchung durchgeführt wird.
@@ -132,7 +185,23 @@ Ermöglicht Mitgliedern und Gästen die Anmeldung von Tauchflaschen für eine T�
 Zeigt den aktuellen Ausbildungsstand eines Tauchschülers an.
 
 **Template:** `mod_dc_course_progress.html.twig`
-
+```twig
+{% block content %}
+    {% set container_attributes = attrs().addClass('mod_dc_course_progress').mergeWith(container_attributes|default) %}
+    <div{{ container_attributes }}>
+        {% if not isLoggedIn %}
+            {{ block('not_logged_in') }}
+        {% elseif notFound %}
+            {{ block('not_found') }}
+        {% else %}
+            {{ block('progress_header') }}
+            {{ block('progress_exercises') }}
+            {{ block('progress_schedule') }}
+            {{ block('progress_actions') }}
+        {% endif %}
+    </div>
+{% endblock %}
+```
 **Verfügbare Variablen:**
 - `assignment`: Infos zur Kurszuordnung (`id`, `status`, `course_title`).
 - `exercises`: Liste der Übungen:
@@ -153,6 +222,16 @@ Zeigt den aktuellen Ausbildungsstand eines Tauchschülers an.
 #### Buchungsübersicht (`dc_booking`)
 **Template:** `mod_dc_booking.html.twig`
 - `items`: Liste der Buchungen.
+```twig
+{% block content %}
+  {% set assets = assets ?? [] %} {# Standardwert setzen, falls assets nicht existiert #}
+  {{ block('booking_headline') }}
+  {{ block('booking_intro') }}
+  {{ block('booking_selection') }}
+  {{ block('booking_actions_summary') }}
+  {{ block('booking_items_selection') }}
+ {% endblock %}'
+```
 
 #### Ausrüstungs-Auflistung (`dc_equipment_listing`)
 **Template:** `mod_dc_equipment_listing.html.twig`
