@@ -20,7 +20,7 @@ Dieses Bundle ermöglicht Tauchvereinen und -schulen die effiziente Verwaltung v
    - Erstellung von Kursen und Modulen
    - Fortschrittskontrolle für Schüler
    - Kurskalender
-5. **[Für Entwickler & Redakteure](Entwickler-Dokumentation)**
+5. **[Für Entwickler & Redakteure](Entwickler-Dokumentation) & [Anpassungen & Templates](Templates) **
    - Verwendung von Insert-Tags
    - Anpassung der Twig-Templates
 
